@@ -1,0 +1,66 @@
+What is Docker?
+
+-> Docker is a free and open source software.
+->Docker is used for the containerization. 
+->with the help of Docker we can run our application in any machine.
+container = package (app code +app dependencies).
+->docker will take care of the dependencies installation required for app execution.
+->we can make our application portable using docker.
+
+=======================================================================================================================================|
+DOCKER ARCHITECTURE
+=======================================================================================================================================|
+1. Docker file.
+2. Docker Imge.
+3. Docker Registory.
+4. Docker Container.
+
+-> Dockerfile is used to specify here is app code and what dependencies are required for our application exeution.
+
+Note: Docker file is required to build Docker image.
+
+->Docker is a package which contains code + denpendcies.
+
+Note:when we run docker image then docker contrainer will be created.docker container is a linux.
+
+==========================================================================================================================================|
+INSTALLATION DOCKER IN LINUX vm
+
+step-1: create ec2 VM (amazon linux) & connect with that vm using ssh clien
+
+step-2: Execute below commands
+
+#install Docker
+sudo yum update -y(while downloading it is ask for permision so we use -y)
+sudo yum install docker
+sudo service docker start
+
+#add ec2-user user to docker group 
+sudo usermod -aG docker ec2-user
+
+#exit from the terminal and connect again
+exit
+
+#verify Docker installation
+docker -v
+
+==============================================================================================================================================|
+DOCKER COMMANDS
+
+docker images : display docker images available in the system
+
+docker ps : to display running docker containers
+
+docker ps -a : to display running + stopped container
+
+docker pull <image-id/name> : to download docker images from docker hub
+docker run <image-id/name> : to create docker container
+
+docker start <container-id> : to start docker container
+
+docker stop <container-id> : to stop running docker conatianer
+
+docker rm <container-id> : to remove docker container
+
+docker rmi <image-id/name> : to delete docker image
+
